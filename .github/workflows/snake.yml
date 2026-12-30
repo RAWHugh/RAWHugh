@@ -1,4 +1,4 @@
-name: Generate Snake Animation
+name: Generate Profile Assets
 
 on:
   # Run automatically every 12 hours
@@ -18,9 +18,12 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Generate github-contribution-grid-snake.svg
         uses: Platane/snk/svg-only@v3
         with:
@@ -29,7 +32,39 @@ jobs:
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
-      - name: Push github-contribution-grid-snake.svg to the output branch
+      - name: Generate GitHub Profile Summary Cards (Light)
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: "Asia/Shanghai"
+          THEME: "github"
+          ANIMATION: "stagger"
+          AUTO_PUSH: false
+
+      - name: Collect Light Summary Cards
+        run: |
+          mkdir -p dist/profile-summary-card-output
+          cp -r profile-summary-card-output/github dist/profile-summary-card-output/github
+
+      - name: Generate GitHub Profile Summary Cards (Dark)
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: "Asia/Shanghai"
+          THEME: "github_dark"
+          ANIMATION: "stagger"
+          AUTO_PUSH: false
+
+      - name: Collect Dark Summary Cards
+        run: |
+          mkdir -p dist/profile-summary-card-output
+          cp -r profile-summary-card-output/github_dark dist/profile-summary-card-output/github_dark
+
+      - name: Push all generated assets to the output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
