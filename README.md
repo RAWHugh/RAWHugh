@@ -4,7 +4,7 @@
 <img
   width="100%"
   alt="RAWHugh Header Banner"
-  src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a8a,100:0ea5e9&height=200&section=header&text=Hi%2C%20I'm%20RAWHugh&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=Remote%20Sensing%20%C2%B7%20GIS%20Visualization%20%C2%B7%20AI%20%26%20Full-Stack&descSize=16&descAlignY=60&animation=fadeIn"
+  src="./assets/header-banner.svg"
 />
 
 <!-- Typing Subtitle -->
